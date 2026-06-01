@@ -5,6 +5,12 @@ app_description = "USF App"
 app_email = "u.gulzar@pk.micromerger.com"
 app_license = "mit"
 
+app_logo_url = "/assets/usf_app/images/usf_logo_icon.png"
+website_context = {
+	"favicon": "/assets/usf_app/images/usf_logo_icon.png",
+	"splash_image": "/assets/usf_app/images/usf_logo.png",
+}
+
 # Apps
 # ------------------
 
@@ -25,12 +31,11 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/usf_app/css/usf_app.css"
-# app_include_js = "/assets/usf_app/js/usf_app.js"
+app_include_css = "usf_theme.bundle.css"
+app_include_js = ["usf_branding.js", "usf_hr_setup.js"]
 
 # include js, css files in header of web template
-# web_include_css = "/assets/usf_app/css/usf_app.css"
-# web_include_js = "/assets/usf_app/js/usf_app.js"
+web_include_css = "usf_theme_web.bundle.css"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "usf_app/public/scss/website"
@@ -86,7 +91,15 @@ app_license = "mit"
 # ------------
 
 # before_install = "usf_app.install.before_install"
-# after_install = "usf_app.install.after_install"
+after_install = "usf_app.install.after_install"
+after_migrate = "usf_app.install.after_migrate"
+
+boot_session = "usf_app.brand.boot_session"
+update_website_context = "usf_app.brand.update_website_context"
+
+override_whitelisted_methods = {
+	"frappe.desk.desktop.get_workspace_sidebar_items": "usf_app.hidden_modules.get_workspace_sidebar_items",
+}
 
 # Uninstallation
 # ------------

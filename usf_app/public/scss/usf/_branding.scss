@@ -1,0 +1,69 @@
+// USF logo — login, navbar, sidebar, app switcher
+.app-logo {
+	object-fit: contain;
+}
+
+// Login / signup
+.for-login,
+.for-signup,
+.for-forgot,
+.for-email-login {
+	.page-card-head {
+		text-align: center;
+		padding: 24px 24px 8px;
+
+		.app-logo {
+			width: min(280px, 85vw);
+			height: auto;
+			max-height: 120px;
+			margin: 0 auto 16px;
+			display: block;
+		}
+
+		h4 {
+			color: var(--usf-primary);
+			font-weight: 700;
+			font-size: 1rem;
+			letter-spacing: 0.02em;
+		}
+	}
+}
+
+// Mobile navbar brand
+.navbar-brand {
+	.app-logo {
+		width: auto;
+		height: 32px;
+		max-width: 140px;
+	}
+}
+
+// Sidebar header (workspace switcher)
+.sidebar-header {
+	.header-logo,
+	.header-logo img,
+	.sidebar-item-icon img {
+		object-fit: contain;
+	}
+
+	.header-logo img {
+		max-height: 28px;
+		width: auto;
+	}
+}
+
+// App switcher menu
+.frappe-menu .menu-item-icon {
+	.app-logo,
+	img {
+		width: 20px !important;
+		height: 20px !important;
+		object-fit: contain;
+	}
+}
+
+// Desk home / apps screen
+.app-icon-row .app-icon img,
+.apps-list .app-icon img {
+	object-fit: contain;
+}

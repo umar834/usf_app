@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+html,
+body {
+	font-family: var(--font-stack);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+	color: #fff;
+	background: var(--usf-primary);
+}
+
+// Cards & surfaces
+.frappe-card,
+.widget,
+.form-section.card-section,
+.dashboard-list-item {
+	border-radius: var(--usf-radius-md) !important;
+	border-color: var(--usf-border) !important;
+	box-shadow: var(--usf-shadow-sm);
+}
+
+.widget {
+	background: var(--card-bg);
+}
+
+// Primary & accent buttons
+.btn-primary,
+.btn.btn-primary {
+	background-color: var(--usf-primary) !important;
+	border-color: var(--usf-primary) !important;
+	color: #fff !important;
+	border-radius: var(--usf-radius-sm);
+	font-weight: 600;
+	box-shadow: var(--usf-shadow-sm);
+	transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+
+	&:hover,
+	&:focus {
+		background-color: var(--usf-primary-hover) !important;
+		border-color: var(--usf-primary-hover) !important;
+		color: #fff !important;
+		box-shadow: var(--usf-shadow-md);
+	}
+
+	&:active {
+		background-color: var(--usf-primary-dark) !important;
+		border-color: var(--usf-primary-dark) !important;
+	}
+}
+
+.btn-primary-light,
+.filter-button.btn-primary-light {
+	background-color: var(--usf-primary-light) !important;
+	color: var(--usf-primary) !important;
+	border-color: transparent !important;
+	font-weight: 600;
+
+	&:hover {
+		background-color: rgba(0, 68, 53, 0.14) !important;
+		color: var(--usf-primary-dark) !important;
+	}
+}
+
+.btn-default,
+.btn-secondary {
+	border-radius: var(--usf-radius-sm);
+	border: 1px solid var(--usf-border);
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+
+	&:hover {
+		border-color: var(--usf-primary);
+		background-color: var(--usf-primary-light) !important;
+	}
+}
+
+// Joined button groups — only outer corners rounded (Filter|×, sort|Created On)
+.btn-group {
+	> .btn,
+	> .btn-default,
+	> .btn-secondary,
+	> .btn-primary,
+	> .btn-primary-light,
+	> .btn-info {
+		border-radius: 0;
+	}
+
+	> .btn:first-child,
+	> .btn:first-of-type {
+		border-top-left-radius: var(--usf-radius-sm);
+		border-bottom-left-radius: var(--usf-radius-sm);
+	}
+
+	> .btn:last-child,
+	> .btn:last-of-type {
+		border-top-right-radius: var(--usf-radius-sm);
+		border-bottom-right-radius: var(--usf-radius-sm);
+	}
+
+	> .btn:only-child {
+		border-radius: var(--usf-radius-sm);
+	}
+}
+
+// Links & focus
+a {
+	transition: color 0.15s ease;
+}
+
+.control-input:focus,
+input:focus,
+textarea:focus,
+select:focus,
+.awesomplete input:focus {
+	border-color: var(--usf-primary) !important;
+	box-shadow: 0 0 0 2px rgba(0, 68, 53, 0.15) !important;
+}
+
+// Indicators & badges
+.indicator-pill.green,
+.indicator.green::before {
+	background: var(--usf-primary-light);
+	color: var(--usf-primary);
+}
+
+// Checkboxes
+input[type="checkbox"]:checked {
+	background-color: var(--usf-primary);
+	border-color: var(--usf-primary);
+}
+
+// Modals
+.modal-content {
+	border-radius: var(--usf-radius-lg);
+	border: 1px solid var(--usf-border);
+	box-shadow: var(--usf-shadow-lg);
+}
+
+.modal-header {
+	border-bottom-color: var(--usf-border-subtle);
+}
+
+// Tabs
+.form-tabs-list .nav-link.active {
+	border-bottom-color: var(--usf-primary) !important;
+	color: var(--usf-primary) !important;
+	font-weight: 600;
+}
+
+// Datatable
+.datatable .dt-scrollable .dt-row:last-child .dt-cell {
+	border-color: var(--usf-border-subtle);
+}
+
+.datatable .dt-header .dt-cell {
+	background: var(--subtle-fg);
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	color: var(--usf-text-muted, var(--gray-600));
+}

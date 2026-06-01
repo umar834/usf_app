@@ -1,0 +1,183 @@
+// List filter bar — consistent heights & joined button groups
+
+@mixin usf-joined-btn-group-inner {
+	> .btn {
+		height: var(--usf-control-height);
+		min-height: var(--usf-control-height);
+		padding: 0 10px;
+		line-height: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		border-radius: 0 !important;
+		border: none;
+		border-left: 1px solid var(--btn-group-border-color) !important;
+		box-shadow: none !important;
+		margin: 0;
+	}
+
+	> .btn:first-child {
+		border-left: none !important;
+	}
+}
+
+.page-form {
+	--usf-control-height: 32px;
+
+	align-items: center;
+
+	.standard-filter-section {
+		align-items: center;
+
+		.form-group {
+			margin: 6px 0;
+		}
+
+		// Text/select filter inputs only — never checkboxes or radios
+		.frappe-control:not([data-fieldtype="Check"]) {
+			.control-input,
+			.form-control,
+			select {
+				height: var(--usf-control-height);
+				min-height: var(--usf-control-height);
+			}
+
+			input:not([type="checkbox"]):not([type="radio"]) {
+				height: var(--usf-control-height);
+				min-height: var(--usf-control-height);
+			}
+
+			.awesomplete > input,
+			.input-with-feedback {
+				height: var(--usf-control-height) !important;
+				min-height: var(--usf-control-height) !important;
+				line-height: 1.25;
+				border-radius: var(--usf-radius-sm);
+				box-sizing: border-box;
+			}
+		}
+
+		// ID / Name fields with match-type (= / ≈) toggle
+		.input-group {
+			display: inline-flex;
+			align-items: stretch;
+			flex-wrap: nowrap;
+
+			> .form-control,
+			> input:not([type="checkbox"]):not([type="radio"]),
+			.awesomplete > input {
+				height: var(--usf-control-height) !important;
+				min-height: var(--usf-control-height) !important;
+				margin-right: 0 !important;
+				border-top-right-radius: 0 !important;
+				border-bottom-right-radius: 0 !important;
+				box-sizing: border-box;
+			}
+
+			.input-group-btn {
+				display: flex;
+				align-items: stretch;
+				margin-right: 0 !important;
+				overflow: visible;
+
+				.match-type-dropdown-btn {
+					height: var(--usf-control-height) !important;
+					min-height: var(--usf-control-height) !important;
+					width: auto;
+					min-width: 32px;
+					padding: 0 8px;
+					margin: 0;
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					align-self: stretch;
+					box-sizing: border-box;
+					border-top-left-radius: 0 !important;
+					border-bottom-left-radius: 0 !important;
+					border-top-right-radius: var(--usf-radius-sm) !important;
+					border-bottom-right-radius: var(--usf-radius-sm) !important;
+					border-left: 1px solid var(--btn-group-border-color) !important;
+				}
+
+				.match-type-dropdown-menu {
+					z-index: 1025;
+				}
+			}
+		}
+	}
+
+	.filter-section {
+		align-items: center;
+		gap: 6px;
+		margin-top: 0;
+
+		.filter-selector,
+		.sort-selector {
+			display: flex;
+			align-items: center;
+			position: relative;
+		}
+
+		// Filter + clear (×) — joined, no dropdown inside
+		.filter-selector .btn-group {
+			margin: 6px 0;
+			display: inline-flex;
+			align-items: stretch;
+			border: 1px solid var(--usf-border);
+			border-radius: var(--usf-radius-sm);
+			overflow: hidden;
+			box-shadow: none;
+
+			@include usf-joined-btn-group-inner;
+		}
+
+		// Sort direction + Created On — overflow visible so dropdown works
+		.sort-selector .btn-group {
+			margin: 6px 0;
+			display: inline-flex;
+			align-items: stretch;
+			border: 1px solid var(--usf-border);
+			border-radius: var(--usf-radius-sm);
+			overflow: visible;
+			box-shadow: none;
+
+			@include usf-joined-btn-group-inner;
+
+			.sort-selector-button {
+				overflow: visible;
+				position: relative;
+
+				.dropdown-menu {
+					z-index: 1025;
+				}
+			}
+		}
+	}
+}
+
+// List row checkboxes — keep native compact size
+.frappe-list {
+	input[type="checkbox"],
+	.list-row-checkbox,
+	.list-header-checkbox,
+	.render-list-checkbox input[type="checkbox"] {
+		height: var(--checkbox-size) !important;
+		min-height: var(--checkbox-size) !important;
+		width: var(--checkbox-size) !important;
+		min-width: var(--checkbox-size) !important;
+	}
+}
+
+// Paging button groups at list footer
+.list-paging-area .btn-group {
+	border: 1px solid var(--usf-border);
+	border-radius: var(--usf-radius-sm);
+	overflow: hidden;
+
+	> .btn {
+		border-radius: 0 !important;
+		height: var(--btn-height);
+		min-height: var(--btn-height);
+	}
+}

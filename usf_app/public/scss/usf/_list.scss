@@ -1,0 +1,96 @@
+// List views — polished rows & headers
+.frappe-list {
+	padding: 0 4px;
+
+	.result {
+		border-radius: var(--usf-radius-md);
+		overflow: hidden;
+	}
+}
+
+.list-row-head {
+	background: var(--subtle-fg) !important;
+	border-radius: var(--usf-radius-sm) !important;
+	height: var(--list-row-height) !important;
+	margin-bottom: 4px;
+	border: none !important;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--usf-text-muted, var(--gray-600));
+
+	.list-subject {
+		font-weight: 600 !important;
+	}
+}
+
+.list-row {
+	border-bottom: 1px solid var(--usf-border-subtle) !important;
+	min-height: var(--list-row-height);
+	padding: 2px 0;
+	border-radius: 0;
+	transition: background-color 0.12s ease;
+
+	&:hover:not(.list-row-head) {
+		background-color: var(--usf-primary-light) !important;
+
+		.level-right {
+			background-color: var(--usf-primary-light) !important;
+			box-shadow: none !important;
+			border-left-color: transparent !important;
+		}
+	}
+
+	.level-left {
+		padding: 8px 0;
+	}
+
+	.list-subject {
+		font-weight: 500;
+	}
+
+	.list-row-activity .modified,
+	.frappe-timestamp {
+		color: var(--usf-text-muted, var(--gray-600));
+	}
+}
+
+.list-paging-area {
+	border-top: 1px solid var(--usf-border);
+	padding: 12px;
+	background: var(--usf-surface-elevated);
+	border-radius: 0 0 var(--usf-radius-md) var(--usf-radius-md);
+}
+
+// Kanban
+.kanban-column {
+	background: var(--subtle-accent);
+	border-radius: var(--usf-radius-md);
+	border: 1px solid var(--usf-border);
+
+	.kanban-column-header {
+		font-weight: 600;
+	}
+}
+
+.kanban-card {
+	border-radius: var(--usf-radius-sm);
+	border: 1px solid var(--usf-border);
+	box-shadow: var(--usf-shadow-sm);
+	transition: box-shadow 0.15s ease;
+
+	&:hover {
+		box-shadow: var(--usf-shadow-md);
+		border-color: var(--usf-primary);
+	}
+}
+
+// Report view
+.report-wrapper {
+	.datatable {
+		border-radius: var(--usf-radius-md);
+		border: 1px solid var(--usf-border);
+		overflow: hidden;
+	}
+}

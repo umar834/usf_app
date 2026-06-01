@@ -1,0 +1,98 @@
+// Page headers — clean title bar like reference designs
+.page-head {
+	background: var(--usf-surface-elevated) !important;
+	border-bottom: 1px solid var(--usf-border) !important;
+	box-shadow: none;
+
+	.page-head-content {
+		height: var(--page-head-height);
+		padding: 10px 0;
+	}
+}
+
+.page-title {
+	.title-text,
+	h3,
+	.title-area .title-text {
+		font-weight: 700 !important;
+		font-size: 1.35rem !important;
+		letter-spacing: -0.02em;
+		color: var(--gray-900);
+	}
+
+	.sub-heading,
+	.title-area .sub-heading {
+		color: var(--usf-text-muted, var(--gray-600));
+		font-size: var(--text-sm);
+		margin-top: 2px;
+	}
+}
+
+.page-actions {
+	.btn {
+		border-radius: var(--usf-radius-sm);
+		font-weight: 500;
+		padding: 6px 14px;
+		height: auto;
+		min-height: 34px;
+	}
+
+	.btn-primary {
+		padding: 6px 16px;
+	}
+}
+
+.page-form {
+	background: var(--usf-surface-elevated);
+	border-bottom: 1px solid var(--usf-border-subtle);
+	border-radius: 0;
+	padding: 12px var(--padding-md);
+}
+
+.layout-main-section-wrapper {
+	background: transparent;
+}
+
+.layout-main-section.frappe-card {
+	background: var(--usf-surface-elevated);
+	border: 1px solid var(--usf-border) !important;
+	border-radius: var(--usf-radius-lg) !important;
+	box-shadow: var(--usf-shadow-sm) !important;
+	margin: 12px;
+	overflow: hidden;
+}
+
+// Workspace / desk home
+.desk-page {
+	.widget-group-head .widget-group-title {
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+
+	.widget {
+		border-radius: var(--usf-radius-md) !important;
+		transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+		&:hover {
+			box-shadow: var(--usf-shadow-md);
+		}
+	}
+}
+
+// Form view
+.form-layout {
+	.form-section {
+		border-radius: var(--usf-radius-md);
+	}
+}
+
+.form-sidebar {
+	.form-sidebar-items .sidebar-menu-item {
+		border-radius: var(--usf-radius-sm);
+
+		&.selected {
+			background: var(--usf-primary);
+			color: #fff;
+		}
+	}
+}

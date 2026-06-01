@@ -1,0 +1,58 @@
+// Top navbar
+.navbar {
+	background: var(--usf-surface-elevated) !important;
+	border-bottom: 1px solid var(--usf-border) !important;
+	box-shadow: var(--usf-shadow-sm);
+	height: 52px;
+}
+
+.search-bar {
+	max-width: 360px;
+
+	.awesomplete input {
+		border-radius: var(--usf-radius-md) !important;
+		background: var(--control-bg) !important;
+		border: 1px solid var(--usf-border) !important;
+		height: 36px !important;
+		padding-left: 40px !important;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+		&:focus {
+			background: var(--usf-surface-elevated) !important;
+			border-color: var(--usf-primary) !important;
+			box-shadow: 0 0 0 3px rgba(0, 68, 53, 0.12) !important;
+		}
+
+		&::placeholder {
+			color: var(--usf-text-muted, var(--gray-500));
+		}
+	}
+}
+
+.navbar-breadcrumbs {
+	a {
+		font-size: var(--text-sm) !important;
+		font-weight: 500;
+		color: var(--usf-text-muted, var(--gray-600)) !important;
+
+		&:hover {
+			color: var(--usf-primary) !important;
+		}
+	}
+
+	li:last-child a {
+		color: var(--gray-900) !important;
+		font-weight: 600;
+	}
+}
+
+// Notification bell & nav icons
+.navbar .nav-link,
+.navbar .btn-reset {
+	border-radius: var(--usf-radius-sm);
+	transition: background-color 0.15s ease;
+
+	&:hover {
+		background: var(--usf-primary-muted);
+	}
+}

@@ -1,0 +1,33 @@
+// HR Setup — pending prerequisite highlight
+.sidebar-item-container.usf-setup-pending {
+	.standard-sidebar-item .item-anchor {
+		background-color: rgba(230, 126, 34, 0.12);
+		border-radius: var(--usf-radius-sm);
+	}
+
+	.sidebar-item-label {
+		color: #c05621 !important;
+		font-weight: 600;
+	}
+
+	.sidebar-item-icon,
+	.sidebar-item-icon svg {
+		color: #e67e22 !important;
+		--icon-stroke: #e67e22;
+	}
+
+	&:hover .item-anchor {
+		background-color: rgba(230, 126, 34, 0.2);
+	}
+}
+
+// Workspace shortcut cards on HR Setup page
+.layout-main-section[data-route*="HR Setup"] .shortcut-widget-box.usf-setup-pending,
+.workspace-card.usf-setup-pending {
+	border-color: #e67e22;
+	box-shadow: 0 0 0 1px rgba(230, 126, 34, 0.35);
+
+	.widget-head .widget-title {
+		color: #c05621;
+	}
+}
